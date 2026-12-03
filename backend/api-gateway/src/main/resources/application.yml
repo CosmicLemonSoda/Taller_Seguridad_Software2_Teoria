@@ -1,4 +1,4 @@
-﻿server:
+server:
   port: 8081
 
 spring:
@@ -12,15 +12,33 @@ spring:
   cloud:
     gateway:
       routes:
-        - id: microservice-a
+        - id: microservice-a-short
           uri: http://localhost:8082
           predicates:
-            - Path=/a/**, /microservice-a/**
+            - Path=/a/**
           filters:
-            - TokenRelay=
-        - id: microservice-b
+            - StripPrefix=1
+        - id: microservice-a-full
+          uri: http://localhost:8082
+          predicates:
+            - Path=/microservice-a/**
+          filters:
+            - StripPrefix=1
+        - id: microservice-b-short
           uri: http://localhost:8083
           predicates:
-            - Path=/b/**, /microservice-b/**
+            - Path=/b/**
           filters:
-            - TokenRelay=
+            - StripPrefix=1
+        - id: microservice-b-full
+          uri: http://localhost:8083
+          predicates:
+            - Path=/microservice-b/**
+          filters:
+            - StripPrefix=1
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

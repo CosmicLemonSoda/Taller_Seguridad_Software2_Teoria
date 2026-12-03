@@ -1,0 +1,79 @@
+{
+  "realm": "sistema",
+  "enabled": true,
+  "displayName": "Sistema - Taller de Seguridad",
+  "clients": [
+    {
+      "clientId": "sistema-desktop",
+      "name": "Cliente Java Swing",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "clientAuthenticatorType": "client-secret",
+      "attributes": {
+        "access.token.lifespan": "900"
+      },
+      "protocolMappers": []
+    }
+  ],
+  "roles": {
+    "realm": [],
+    "client": {
+      "sistema-desktop": [
+        { "name": "student", "description": "Estudiante" },
+        { "name": "coordinator", "description": "Coordinador del PIS" },
+        { "name": "company", "description": "Empresa" }
+      ]
+    }
+  },
+  "users": [
+    {
+      "username": "juan",
+      "enabled": true,
+      "email": "juan@unicauca.edu.co",
+      "emailVerified": true,
+      "firstName": "Juan",
+      "lastName": "Estudiante",
+      "credentials": [
+        { "type": "password", "value": "123", "temporary": false }
+      ],
+      "clientRoles": {
+        "sistema-desktop": ["student"]
+      }
+    },
+    {
+      "username": "julio",
+      "enabled": true,
+      "email": "julio@unicauca.edu.co",
+      "emailVerified": true,
+      "firstName": "Julio",
+      "lastName": "Coordinador",
+      "credentials": [
+        { "type": "password", "value": "123", "temporary": false }
+      ],
+      "clientRoles": {
+        "sistema-desktop": ["coordinator"]
+      }
+    },
+    {
+      "username": "empresa1",
+      "enabled": true,
+      "email": "empresa1@gmail.com",
+      "emailVerified": true,
+      "firstName": "Empresa",
+      "lastName": "Uno",
+      "credentials": [
+        { "type": "password", "value": "123", "temporary": false }
+      ],
+      "clientRoles": {
+        "sistema-desktop": ["company"]
+      }
+    }
+  ]
+}
