@@ -1,0 +1,11 @@
+﻿server:
+  port: 8083
+
+spring:
+  application:
+    name: microservice-b
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/sistema

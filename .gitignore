@@ -1,0 +1,24 @@
+﻿# Target / Build artifacts
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+
+# IDE & Editors
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.project
+.classpath
+.factorypath
+
+# OS & Temp
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.swp

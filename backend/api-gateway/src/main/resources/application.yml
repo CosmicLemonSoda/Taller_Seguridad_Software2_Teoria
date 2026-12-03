@@ -1,0 +1,26 @@
+﻿server:
+  port: 8081
+
+spring:
+  application:
+    name: api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://localhost:8080/realms/sistema
+  cloud:
+    gateway:
+      routes:
+        - id: microservice-a
+          uri: http://localhost:8082
+          predicates:
+            - Path=/a/**, /microservice-a/**
+          filters:
+            - TokenRelay=
+        - id: microservice-b
+          uri: http://localhost:8083
+          predicates:
+            - Path=/b/**, /microservice-b/**
+          filters:
+            - TokenRelay=
